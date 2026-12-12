@@ -21,7 +21,9 @@ const registerRules = [
     .notEmpty()
     .withMessage('Password is required')
     .isLength({ min: 6 })
-    .withMessage('Password must be at least 6 characters'),
+    .withMessage('Password must be at least 6 characters')
+    .custom((password) => Buffer.byteLength(password, 'utf8') <= 72)
+    .withMessage('Password must be at most 72 bytes'),
 ];
 
 // Validation rules for logging in

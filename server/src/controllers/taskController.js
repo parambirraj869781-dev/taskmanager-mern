@@ -58,7 +58,7 @@ async function getTasks(req, res, next) {
       filter.priority = priority;
     }
 
-    if (search && search.trim()) {
+    if (typeof search === 'string' && search.trim()) {
       filter.title = {
         $regex: escapeRegex(search.trim()),
         $options: 'i', // Case-insensitive search

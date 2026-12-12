@@ -63,6 +63,15 @@ describe('Auth API (/api/auth)', () => {
     expect(res.body.message).toMatch(/already taken/i);
   });
 
+  test('POST /api/auth/register rejects passwords longer than 72 bytes', async () => {
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ username: 'alice', password: 'a'.repeat(73) });
+
+    expect(res.statusCode).toBe(400);
+    expect(res.body.message).toBe('Password must be at most 72 bytes');
+  });
+
   test('POST /api/auth/login succeeds with the right password', async () => {
     await registerUser('bob', 'Secret123');
 
@@ -218,6 +227,16 @@ describe('Tasks API (/api/tasks)', () => {
     expect(pageRes.body.tasks).toHaveLength(1);
     expect(pageRes.body.pagination.total).toBe(3);
     expect(pageRes.body.pagination.totalPages).toBe(2);
+  });
+
+  test('GET /api/tasks ignores repeated search parameters', async () => {
+    const { token } = await registerUser('alice');
+
+    const res = await request(app)
+      .get('/api/tasks?search=a&search=b')
+      .set('Authorization', `Bearer ${token}`);
+
+    expect(res.statusCode).toBe(200);
   });
 
   test('User B cannot read, update, or delete User A’s task (returns 404)', async () => {
