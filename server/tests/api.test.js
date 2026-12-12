@@ -102,6 +102,15 @@ describe('Auth API (/api/auth)', () => {
 
     expect(res.statusCode).toBe(401);
   });
+
+  test('GET /api/auth/me returns 401 when an invalid token is provided', async () => {
+    const res = await request(app)
+      .get('/api/auth/me')
+      .set('Authorization', 'Bearer abc123');
+
+    expect(res.statusCode).toBe(401);
+    expect(res.body.message).toBe('Not authorized. Invalid token.');
+  });
 });
 
 describe('Tasks API (/api/tasks)', () => {
