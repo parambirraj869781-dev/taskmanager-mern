@@ -2,7 +2,10 @@
 
 A full-stack task manager where each user registers, logs in, and manages only their own tasks. It is a MERN rewrite of my earlier Spring Boot REST API project.
 
-**Live demo:** _coming soon_
+**Live demo:** https://taskmanager-mern-drab.vercel.app
+**Backend API:** https://taskmanager-mern-api.onrender.com
+
+The backend runs on a free plan and sleeps when idle, so the first request after a break can take up to a minute. To try the app, click "Create one" on the login page and register your own account.
 
 ## Features
 
@@ -20,6 +23,7 @@ A full-stack task manager where each user registers, logs in, and manages only t
 - **Express.js** and **Node.js** (REST API)
 - **React** (Vite, React Router, Axios, plain CSS)
 - **Testing:** Jest, Supertest, mongodb-memory-server
+- **Deployment:** MongoDB Atlas (database), Render (API), Vercel (frontend)
 
 ## Architecture
 
@@ -84,7 +88,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. The seed script creates a demo user: `demo` / `Password123` with 8 sample tasks.
+Open http://localhost:5173. The seed script creates a demo user: `demo` / `Password123` with 8 sample tasks (local only).
 
 ## Running Tests
 
@@ -94,6 +98,13 @@ npm test
 ```
 
 13 automated tests cover registration, login, token checks, task CRUD, search/filter/pagination, and user isolation.
+
+## Deployment
+
+- **Database:** MongoDB Atlas free cluster.
+- **Backend:** Render Web Service (root directory `server`, build `npm install`, start `npm start`). Environment variables `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL` and `NODE_ENV` are set in the Render dashboard, never in the repository.
+- **Frontend:** Vercel (root directory `client`). The variable `VITE_API_URL` points to the Render API.
+- The API only accepts browser requests from the frontend address set in `CLIENT_URL` (CORS).
 
 ## Screenshots
 
@@ -134,6 +145,8 @@ I used the Code0 VS Code extension for these tasks. I checked every result mysel
 
 ## Known Limitations
 
+- The live backend is on a free plan: it sleeps when idle, so the first request can be slow.
+- Very large `page` values in the task list are not capped.
 - Login responds faster for unknown usernames than for existing ones (a possible timing difference).
 - Whitespace-only passwords of 6+ characters are accepted.
 - Login usernames have no maximum length (registration limits them to 30).
